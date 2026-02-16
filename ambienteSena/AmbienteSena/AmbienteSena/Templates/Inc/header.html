@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AmbienteSena</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static '/Css/semantic.min.css' %}">
+    <link rel="stylesheet" href="{% static '/Css/styles.css' %}">
+    <script src="{% static '/Js/jquery-3.1.1.min.js' %}"></script>
+</head>
+
+<body>
+    <style>
+    body {
+      background-color: rgb(179, 228, 159); /* color de fondo */
+    }
+  </style>
+    <nav>
+        <div class="ui stackable menu">
+            <div class="item">
+                <img src="{% static '/Img/gatologo.jpg' %}">
+            </div>
+
+            <!-- Dropdown: Ambientes de Formación -->
+            <div class="ui dropdown item">
+                Ambientes de Formacion <i class="dropdown icon"></i>
+                <div class="menu">
+                    <a href="/Ambientes/RegistrarAmbiente" class="item">Registrar ambientes</a>
+                    <a href="/Ambientes/ListaAmbientes" class="item">Listar ambientes</a>
+                </div>
+            </div>
+
+            <!-- Dropdown: Instructores -->
+            <div class="ui dropdown item">
+                Instructores <i class="dropdown icon"></i>
+                <div class="menu">
+                    <a href="/Instructores/RegistrarInstructor" class="item">Registrar Instructor</a>
+                    <a href="/Instructores/ListarInstructores" class="item">Listar Instructores</a>
+                </div>
+            </div>
+
+            <!-- Dropdown: Elementos -->
+            <div class="ui dropdown item">
+                Elementos <i class="dropdown icon"></i>
+                <div class="menu">
+                    <a href="/Elementos/RegistrarElemento" class="item">Registrar Elemento</a>
+                    <a href="/Elementos/ListarElementos" class="item">Listar Elementos</a>
+                    <!-- Puedes añadir más aquí -->
+                </div>
+            </div>
+            <div class="ui dropdown item">
+                Cuentadancia <i class="dropdown icon"></i>
+                <div class="menu">
+                    <a href="/Cuentadante/RegistrarCuentadante" class="item">Registrar Cuentadante</a>
+                    <a href="/Cuentadante/ListarCuentadante" class="item">Listar Cuentadantes</a>
+
+                </div>
+            </div>
+            <!-- Dropdown: Ingreso -->
+            <div class="ui dropdown item">
+                Ingreso <i class="dropdown icon"></i>
+                <div class="menu">
+                    <a href="/Ingreso/RegistrarIngreso" class="item">Registrar Ingreso &#128389;</a>
+                    <a href="/Ingreso/ListarIngresos" class="item">Listar Ingresos &#128421;</a>
+                </div>
+            </div>
+        </div>
+    </nav>

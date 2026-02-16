@@ -1,0 +1,88 @@
+{% include 'Inc/header.html' %}
+
+<!-----Mensajes con semantic-->
+{% if messages %}
+{% for mensaje in messages %}
+<div class="ui container" id="mensajes">
+    <div class="ui {{warning.tags}} message">
+        <i class="close icon"></i>
+        <div class="header">
+            {{mensaje}}
+        </div>
+    </div>
+    {% endfor %}
+    {% endif %}
+</div>
+
+<div class="ui container">
+    <h1>Registrar Ingresos</h1>
+
+    <form action="" method="post" class="ui form" id="formularioingreso">
+        {% csrf_token %}
+        <!-- PRIMERA FILA -->
+        <div class="two fields">
+
+            <div class="field">
+                <label for="instructor">Instructor :</label>
+                <select name="instructor" id="instructor" class="ui dropdown">
+                    <option value="">Seleccione un Instructor</option>
+                    {% for instructor in instructores %}
+                    <option value="{{instructor.id}}">{{instructor.NombreCompleto}}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="ambiente">Ambiente</label>
+                <select name="ambiente" id="ambiente" class="ui search dropdown">
+                    <option value="">Seleccione un Ambiente</option>
+                    {% for dato in ambientes %}
+                    <option value="{{ dato.id }}">{{ dato.NombreAmbiente }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+        </div>
+        <!-- FINAL PRIMERA FILA -->
+
+        <!-- INICIO SEGUNDA FILA -->
+        <div class="field">
+            <label for="observacion">Observaciones :</label>
+            <textarea name="observacion" id="observacion"></textarea>
+        </div>
+        <!-- FIN SEGUNDA FILA -->
+
+        <!-- BOTON -->
+        <button type="submit" class="ui black button">Registrar Ingreso</button>
+    </form>
+
+</div>
+
+{% include 'Inc/footer.html' %}
+
+<!-- VALIDACION -->
+<script>$("#formularioingreso").form({
+    inline: true,       //mensajes debajo de cada campo
+    on: 'blur',         
+    fields: {
+        instructor: {
+            identifier: 'instructor',
+            rules: [
+                {
+                    type: 'empty',
+                    prompt: 'Debe seleccionar un instructor'
+                }
+            ]
+        },
+        ambiente: {
+            identifier: 'ambiente',
+            rules: [
+                {
+                    type: 'empty',
+                    prompt: 'Debe seleccionar un ambiente'
+                }
+            ]
+        },
+    }
+});
+</script>

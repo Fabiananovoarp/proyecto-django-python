@@ -1,0 +1,78 @@
+{% include 'Inc/header.html' %}
+{% load tz %}
+{% if messages %}
+{% for mensaje in messages %}
+<div class="ui container" id="mensajes">
+    <div class="ui {{warning.tags}} message">
+        <i class="close icon"></i>
+        <div class="header">
+            {{mensaje}}
+        </div>
+
+    </div>
+    {% endfor %}
+    {% endif %}
+
+
+    <div class="ui container">
+        <h1>Listado de Ingresos &hearts;</h1>
+        <style>
+    body {
+      background-color: rgb(193, 236, 187); /* color de fondo */
+    }
+  </style>
+        <table class="ui selectable celled table">
+            <thead>
+                <th>Instructor</th>
+                <th>Ambiente</th>
+                <th>FechaHoraEntrada</th>
+                <th>Observacion</th>
+                <th>Acciones</th>
+            </thead>
+            <tbody>
+                {% for ingreso in ingresos %}
+                <tr>
+                    <td>{{ ingreso.instructor.NombreCompleto }}</td>
+                    <td>{{ ingreso.ambiente.NombreAmbiente }}</td>
+                    <td>{{ ingreso.fechaHoraEntrada|localtime }}</td>
+                    <td>{{ ingreso.observacion }}</td>
+                    <td>
+                        <!-- FORMULARIO  registrar la salida -->
+                        <form action="/Ingreso/RegistrarSalida" method="post"
+                            id="formulario{{ ingreso.id }}">
+                            {% csrf_token %}
+                            <input type="text" name="id" id='id' value="{{ingreso.id}}">
+                        </form>
+
+                        <a href="#" onclick="actualizarSalida('{{ ingreso.id }}')">
+                            <i class="">Salida x</i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% include 'Inc/footer.html' %}
+
+    <script>
+        // ###FUNCION PARA ELIMINAR INGRESO###
+        function actualizarSalida(id) {
+            // alert('El id es' + id)
+            Swal.fire({
+                title: '¿Deseas salir?, se registrara su salida ',
+                text: 'se va cerrar su ingreso ',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: "#ED9BC6",
+                cancelButtonColor: '#D92682',
+                confirmButtonText: 'Registrar Salida',
+                cancelButtonText: "Cancelar"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $('#formulario' + id).submit()
+                }
+            })
+        }
+</script>

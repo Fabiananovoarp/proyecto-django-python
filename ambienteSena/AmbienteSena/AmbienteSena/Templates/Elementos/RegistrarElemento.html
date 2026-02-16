@@ -1,0 +1,113 @@
+{% include 'Inc/header.html' %}
+
+<div class="ui container">
+    <h1>Formulario Para Registrar Elementos</h1>
+    <form action="" method="post" enctype="multipart/form-data" id="form-elemento" class="ui form">
+        {% csrf_token %}
+        <div class="three fields">
+            <div class="field">
+                <label for="nombre">Nombre del Elementos</label>
+                <input type="text" name="nombre" id="name" placeholder="Nombre del Elemento">
+            </div>
+            <div class="field">
+                <label for="tipo">Tipo de Elemento</label>
+                <input type="text" name="tipo" id="tipo" placeholder="Tipo del Elemento">
+            </div>
+            <div class="field">
+                <label for="observacion">Observacion del Elemento</label>
+                <input type="text" name="observacion" id="observacion" placeholder="Observaciones del Elemento">
+            </div>
+        </div>
+        <div class="two fields">
+            <div class="field">
+                <label for="ambiente">Seleccione un Ambiente</label>
+                <select name="ambiente" id="ambiente" class="ui search dropdown">
+                    {% for dato in ambientes %}
+                    <option value="{{ dato.id }}">{{ dato.NombreAmbiente }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="field">
+                <label for="foto">Foto del Elemento</label>
+                <input type="file" accept="image/*" name="foto" id="foto">
+            </div>
+        </div>
+        <div>
+            <button type="submit" class="ui inverted green button">Guardar el Elemento</button>
+        </div>
+    </form>
+</div>
+
+
+<!-----Mensajes con semantic-->
+{% if messages %}
+{% for mensaje in messages %}
+<div class="ui container" id="mensajes">
+    <div class="ui {{warning.tags}} message">
+        <i class="close icon"></i>
+        <div class="header">
+            {{mensaje}}
+        </div>
+
+    </div>
+    {% endfor %}
+    {% endif %}
+
+</div>
+
+{% include 'Inc/footer.html' %}
+
+<script>
+    $(document).ready(function () {
+        $('#form-elemento').form({
+            inline: true,
+            fields: {
+                nombre: {
+                    identifier: 'nombre',
+                    rules: [
+                        {
+                            type: 'empty',
+                            prompt: 'Debe Ingresar el Nombre del Elemento'
+                        }
+                    ]
+                },
+                tipo: {
+                    identifier: 'tipo',
+                    rules: [
+                        {
+                            type: 'empty',
+                            prompt: 'Debe ingresar el Tipo del Elmento'
+                        }
+                    ]
+                },
+                observacion: {
+                    identifier: 'observacion',
+                    rules: [
+                        {
+                            type: 'empty',
+                            prompt: 'Ingrese la Observacion del Elemento'
+                        }
+                    ]
+                },
+                ambiente: {
+                    identifier: 'ambiente',
+                    rules: [
+                        {
+                            type: 'empty',
+                            prompt: 'Debe seleccionar el Ambiente'
+                        }
+                    ]
+                },
+                foto: {
+                    identifier: 'foto',
+                    rules: [
+                        {
+                            type: 'regExp[/(\.jpg|.jpge|.png)$/i]',
+                            prompt: 'Debe cargar una Imagen valida (jpg, .jpeg, .png)'
+                        }
+                    ]
+                },
+            }
+        });
+    });
+</script>

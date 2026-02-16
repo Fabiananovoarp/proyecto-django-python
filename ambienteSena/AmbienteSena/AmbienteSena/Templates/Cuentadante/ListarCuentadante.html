@@ -1,0 +1,74 @@
+{% include 'Inc/header.html' %}
+
+{% if messages %}
+{% for mensaje in messages %}
+<div class="ui container" id="mensajes">
+    <div class="ui {{warning.tags}} message">
+        <i class="close icon"></i>
+        <div class="header">
+            {{mensaje}}
+        </div>
+
+    </div>
+    {% endfor %}
+    {% endif %}
+
+
+    <div class="ui container">
+        <h1>Listado de Cuentadantes</h1>
+        <table class="ui selectable celled table">
+            <thead>
+                <th>Cuentadante</th>
+                <th>Area</th>
+                <th>Elemento</th>
+                <th>Fecha <br>Asignacion</th>
+                <th>Observacion</th>
+                <th>Acciones</th>
+            </thead>
+            <tbody>
+                {% for cuentadante in cuentadantes %}
+                <tr>
+                    <td>{{ cuentadante.instructor.NombreCompleto }}</td>
+                    <td>{{ cuentadante.instructor.Area }}</td>
+                    <td>{{ cuentadante.elemento.Nombre }}</td>
+                    <td>{{ cuentadante.fechaasignacion|date:'d/m/Y' }}</td>
+                    <td>{{ cuentadante.observacion }}</td>
+                    <td>
+                        <!-- FORMULARIO PARA ELIMINAR -->
+                        <form action="/Cuentadante/EliminarCuentadante" method="post" id="formulario{{cuentadante.id}}">
+                            {% csrf_token %}
+                            <input type="hidden" name="id" value="{{ cuentadante.id }}">
+                        </form>
+                        <a href="#" onclick="eliminarCuentadante('{{cuentadante.id}}')"> <i class="trash alternate icon"></i></a>
+                        <a href="#" onclick="abrirVentnaModal ('{{cuentadante.id}}')"> <i class="edit alternate icon"></i></a>
+                    </td>
+                    
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div> 
+
+
+    {% include 'Inc/footer.html' %}
+
+    <script>
+        // ###FUNCION PARA ELIMINAR CUENTADANTE###
+        function eliminarCuentadante(id) {
+            // alert('El id es' + id)
+            Swal.fire({
+                title: '¿Deseas eliminar esta cuentadante?',
+                text: '!Al eliminar este cuentadante, No podra recuperarla!!',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: "#C0C0C0",
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Eliminar',
+                cancelButtonText: "Cancelar"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $('#formulario' + id).submit()
+                }
+            })
+        }
+    </script>
